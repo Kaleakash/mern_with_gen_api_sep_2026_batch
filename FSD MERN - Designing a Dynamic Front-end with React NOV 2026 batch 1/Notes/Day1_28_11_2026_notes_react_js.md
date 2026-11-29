@@ -436,13 +436,13 @@ HTTP method
 
 Create
 
-Add a record
+Add a record    or store the data 
 
 POST
 
 Read
 
-Retrieve a record
+Retrieve a record 
 
 GET
 
@@ -450,7 +450,7 @@ Update
 
 Modify a record
 
-PUT / PATCH
+PUT / PATCH 
 
 Delete
 
@@ -458,11 +458,25 @@ Remove a record
 
 DELETE
 
+
+Through browser we can call only get method. 
+we can't call post, put, patch and delete or any others. 
+
+
+To call all rest api methods 
+we need to use 
+1st option 
+CURL (Client URL). unix base command help to call rest api. 
+
+
 8.3 GET operation
 
 Retrieve all employees:
 
 curl http://localhost:3000/employees
+
+curl -X GET http://localhost:3000/employees
+
 
 Retrieve employee by ID:
 
@@ -472,17 +486,18 @@ curl http://localhost:3000/employees/101
 
 Create a new employee:
 
-curl -X POST http://localhost:3000/employees \
--H "Content-Type: application/json" \
--d '{"name":"Amit","department":"Finance","salary":60000}'
+curl -X POST http://localhost:3000/employees -H "Content-Type: application/json" -d '{"name":"Amit","department":"Finance","salary":60000}'
+
+curl -X POST http://localhost:3000/employees -H "Content-Type: application/json" -d '{"name":"John","department":"Marketing","salary":35000}'
+
 
 8.5 PUT operation
 
 Replace an existing employee record:
 
-curl -X PUT http://localhost:3000/employees/101 \
--H "Content-Type: application/json" \
--d '{"name":"Rahul Sharma","department":"IT","salary":65000}'
+curl -X PUT http://localhost:3000/employees/101 -H "Content-Type: application/json"  -d '{"name":"Rahul Sharma","department":"IT","salary":65000}'
+
+curl -X PUT http://localhost:3000/employees/1001 -H "Content-Type: application/json"  -d '{"name":"Rahul Sharma","department":"IT","salary":65000}'
 
 PUT generally replaces the complete resource representation.
 
@@ -490,9 +505,8 @@ PUT generally replaces the complete resource representation.
 
 Update only selected fields:
 
-curl -X PATCH http://localhost:3000/employees/101 \
--H "Content-Type: application/json" \
--d '{"salary":70000}'
+curl -X PATCH http://localhost:3000/employees/101 -H "Content-Type: application/json" -d '{"salary":70000}'
+
 
 8.7 DELETE operation
 
@@ -518,7 +532,7 @@ An operation is idempotent when repeating the same request produces the same int
 
 GET, PUT and DELETE are defined as idempotent HTTP methods. POST is generally not idempotent.
 
-Post Main tool : 
+Post Man tool : 
 
 In Postman:
 1. Open Postman.
@@ -528,6 +542,7 @@ In Postman:
 5. Configure the request body or headers if required.
 6. Click Send.
 7. Observe the response.
+
 3. Perform CRUD operations using Postman
 Operation 1: GET – Retrieve all employees
 READ
