@@ -1,5 +1,6 @@
 
-npm create vite@latest types-of-components 
+npm create vite@latest react-use-state-example 
+ 
 
 1. Introduction to React Components
 1.1 What is a Component?
@@ -126,7 +127,9 @@ Important points
 - A functional component returns JSX.
 - We can reuse the same component multiple times.
 - Functional components support React Hooks.
+
 2.2 Example 2: Functional Component with JavaScript Variables
+
 Employee.jsx
 function Employee() {
 
@@ -281,11 +284,29 @@ Trainer explanation:
 
 Ask participants to compare how we manage state in a class component and how we manage state using useState in a functional component.
 
+React JS provided two types of variables inside a component 
+1. state : state is use to describe the component behaviour. 
+           state variable is local to that component. 
+           state variable value can be change. 
+           (it is also known as mutable variable)
+2. props : props is use to share the data between one component to another component. 
+            props can't be change(props is known as immutable property).
+
+
+in React JS component mainly divided into 2 types. 
+1. state less component 
+2. state full component. 
+
+Old version(before react 16.x) function style component is known as state less. 
+From react 16.x onward with help of rect hook we can create state variable. 
+
 3. React Hooks
 3.1 What are Hooks?
-Hooks are special functions provided by React that allow functional components to use React features such as state, context, references and effects.
+Hooks are special functions provided by React that allow functional 
+components to use React features such as state, context, references and effects.
 
-Before Hooks were introduced, state and lifecycle functionality were primarily handled using class components.
+Before Hooks were introduced, state and lifecycle functionality 
+were primarily handled using class components.
 
 Hooks allow us to use these features inside functional components.
 Why do we need Hooks?
@@ -297,22 +318,20 @@ We want to:
 3. Decrement the counter.
 4. Automatically update the UI.
 Hooks help us implement this functionality in functional components.
+
+in React JS all hooks start with pre-fix use followed by hook name. 
+
 3.2 Commonly Used React Hooks
-Hook	Purpose	Example
+Hook	    Purpose	Example
+
 useState	Manages component state	Counter
 useEffect	Synchronizes with external systems	REST API calls
-useRef	Stores references and accesses DOM elements	Input focus
+useRef	    Stores references and accesses DOM elements	Input focus
 useContext	Shares data between components	Login user details
 
 
 
 
-
-
-
-
-
-medium.com
 
 
 3.3 Rules of Hooks
@@ -349,6 +368,7 @@ function App() {
 
 
 4. useState Hook
+
 4.1 What is State?
 State is data maintained by a React component that can change over time.
 
@@ -361,7 +381,12 @@ Real-time examples:
 - Shopping cart items.
 - Form input values.
 - Product quantity.
+
 4.2 useState Syntax
+
+syntax 
+let/const [variableName,setFunctionName]=useState(initialValue)
+
 const [state, setState] = useState(initialValue);
 
 
