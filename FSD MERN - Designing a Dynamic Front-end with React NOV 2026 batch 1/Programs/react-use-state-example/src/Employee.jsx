@@ -13,9 +13,14 @@ let updateProfile = ()=> {
     setIsActive(true)
     //setSkillSet("Java") // after this it become normal string variable means all array value lost. 
     //skillSet.push("Java") // it add only one time. 
-    let tempSkillSet = skillSet // copy all those value in tempSkillSet variable 
-    tempSkillSet.push("Java")   // add new value 
-   setSkillSet(tempSkillSet)    // replace array value with new value 
+   
+//     let tempSkillSet = skillSet // copy all those value in tempSkillSet variable 
+//     tempSkillSet.push("Java")   // add new value 
+//    setSkillSet(tempSkillSet)    // replace array value with new value
+   
+ // [...oldValueOfArray,"newValueUpdateToArray"]
+    setSkillSet([...skillSet,"Java"])
+
 }
 return(
     <div>
