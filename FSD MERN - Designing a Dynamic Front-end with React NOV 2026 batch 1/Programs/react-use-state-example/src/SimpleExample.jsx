@@ -3,6 +3,7 @@ function SimpleExample() {
 let n = 100     // if variable is normal if we do any change it doesn't apply that effect on dom or browser(re-render)
 //let m = useState(200)   // state variable. so if we do change it re-render or update on dom or browser. 
 let [m,setM] = useState(200)    // m is state variable name and setM is function help to change state variable value. 
+
 let changeValue = ()=> {
     //alert("event fired")
     console.log("Before value change")
@@ -13,7 +14,7 @@ let changeValue = ()=> {
     setM(m+1)       // it update on actual DOM. asynchronous code. 
     console.log("After value change")
     console.log("Value of n is "+n)
-    console.log("Value of m is "+m)
+    console.log("Value of m is "+m)     // initial value 
 }
 
     return(
