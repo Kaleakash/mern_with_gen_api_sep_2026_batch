@@ -18,7 +18,7 @@ let updateProfile = ()=> {
 //     tempSkillSet.push("Java")   // add new value 
 //    setSkillSet(tempSkillSet)    // replace array value with new value
    
- // [...oldValueOfArray,"newValueUpdateToArray"]
+ // [...oldValueOfArray,"newValueAddToArray"]
     setSkillSet([...skillSet,"Java"])
 
 }
