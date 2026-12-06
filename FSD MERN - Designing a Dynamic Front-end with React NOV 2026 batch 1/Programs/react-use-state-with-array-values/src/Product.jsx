@@ -1,4 +1,5 @@
 import {useState} from 'react'
+
 function Product() {
 const [product,setProduct]=useState({pid:"",pname:"",price:""})// object type useState variable. 
 const [products,setProducts]=useState([])// it is use to store collection of products 
@@ -31,8 +32,9 @@ let updateProductPrice= (event)=> {
 }
 let addProduct = (event)=> {
     console.log(product)
-
-    setProduct({pid:"",pname:"",price:""})
+    // ...products if any old product object present, product new product added. 
+    setProducts([...products,product])
+    setProduct({pid:"",pname:"",price:""})  // reset product object value 
 }
 return(
         <div>
@@ -51,6 +53,28 @@ return(
             onChange={updateProductPrice}/><br/>
             </div>
             <input type="button" value="Add Product" onClick={addProduct}/>
+
+            <hr/>
+            <table border="1">
+                    <thead>
+                            <tr>
+                                <th>PId</th>
+                                <th>PName</th>
+                                <th>Price</th>
+                            </tr>
+                    </thead>
+                    <tbody>
+                        {
+                            products.map((p,index)=>
+                            <tr key={index}>
+                                <td>{p.pid}</td>
+                                <td>{p.pname}</td>
+                                <td>{p.price}</td>
+                            </tr>
+                            )
+                        }
+                    </tbody>
+            </table>
         </div>
     )
 }
