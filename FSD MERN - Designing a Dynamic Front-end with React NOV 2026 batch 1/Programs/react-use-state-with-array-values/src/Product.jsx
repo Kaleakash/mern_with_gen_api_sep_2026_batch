@@ -33,8 +33,36 @@ let updateProductPrice= (event)=> {
 let addProduct = (event)=> {
     console.log(product)
     // ...products if any old product object present, product new product added. 
-    setProducts([...products,product])
+    // if product not present it return undefined else it return that product and store in found 
+    let found = products.find(p=>p.pid==product.pid)
+    console.log(found)
+    if(found==undefined){
+            setProducts([...products,product])
+            alert("Product added successfully")
+    }else {
+        alert("Product id must be unique")
+    }
+
     setProduct({pid:"",pname:"",price:""})  // reset product object value 
+}
+
+let deleteProduct=(event,pid)=> {
+    //alert("delete function called..")
+    //alert("your product id is "+pid)
+    // need logic to delete particular product base upon pid. 
+    // findIndex if product present it return that product index position else it return -ve value. 
+    let index = products.findIndex(p=>p.pid==pid)
+    if(index<0){
+        alert("product not present")
+    }else {
+        //alert("your product index is "+index)
+        // ...products we copy all products data in tempProduct variables. 
+        // let tempProducts = products  // copy value as well as reference. 
+        let tempProducts = [...products]    // here tempProduct is local variable which hold value from product as copy value. 
+        tempProducts.splice(index,1);
+        setProducts(tempProducts)       // update new value to setProducts.
+        alert("product deleted successfully")
+    }
 }
 return(
         <div>
@@ -61,6 +89,7 @@ return(
                                 <th>PId</th>
                                 <th>PName</th>
                                 <th>Price</th>
+                                <th>Delete Operation</th>
                             </tr>
                     </thead>
                     <tbody>
@@ -70,6 +99,10 @@ return(
                                 <td>{p.pid}</td>
                                 <td>{p.pname}</td>
                                 <td>{p.price}</td>
+                                <td>
+                            <input type="button" value="delete"
+                            onClick={(event)=>deleteProduct(event,p.pid)}/>
+                                </td>
                             </tr>
                             )
                         }
