@@ -17,6 +17,12 @@
       "department": "HR",
       "salary": 52000,
       "id": 105
+    },
+    {
+      "name": "Alex",
+      "salary": "56000",
+      "department": "Manager",
+      "id": 106
     }
   ]
 }
