@@ -266,12 +266,17 @@ fetch("API_URL")
         return response.json();
     })
     .then(data => {
-        console.log(data);
+       // console.log(data);
+       // we need to write logic to store data in state variable. 
     })
     .catch(error => {
         console.error(error);
     });
 ```
+
+
+npm create vite@latest react-with-rest-api
+
 
 Important points:
 
