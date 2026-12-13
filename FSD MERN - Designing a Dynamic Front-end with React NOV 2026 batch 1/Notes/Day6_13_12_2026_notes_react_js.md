@@ -69,6 +69,8 @@ If you already have a React Vite project, continue to the next section.
 ### Step 1: Create the project
 
 ``` bash
+npm create vite@latest props-simple-example 
+
 npm create vite@latest props-context-demo
 ```
 
