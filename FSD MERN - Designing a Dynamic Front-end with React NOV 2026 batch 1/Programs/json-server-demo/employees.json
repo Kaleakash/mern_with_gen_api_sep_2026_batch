@@ -2,15 +2,15 @@
   "employees": [
     {
       "name": "Mahesh",
-      "salary": "45000",
+      "salary": "48000",
       "department": "Marketing",
       "id": 1
     },
     {
-      "name": "John",
-      "salary": "34000",
+      "name": "Ajay Kumar",
+      "salary": "38000",
       "department": "Non-IT",
-      "id": 3
+      "id": 4
     }
   ]
 }

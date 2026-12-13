@@ -5,6 +5,8 @@ function Employee() {
 let [employees,setEmployees]=useState([]) // store employees data loaded from rest api 
 let [employee,setEmployee]=useState({name:"",salary:"",department:""})   // object type 
 let [msg,setMessage]=useState("")
+let [buttonValue,setButtonValue]=useState("Add Employee")
+
 let URL ="http://localhost:3000/employees"
 
 useEffect(()=> {
@@ -19,11 +21,18 @@ let loadEmployeeData = async () => {
 // let setId = (event)=> {
 //  setEmployee({...employee,"name":event.target.value})   
 // }
-let storeEmployee = async (event)=> {
+let storeOrUpdateEmployee = async (event)=> {
     //console.log(employee)           // name,salary and department 
+    if(buttonValue=="Add Employee"){
     let result = await axios.post(URL,employee)
     console.log(result)
     setMessage(result.data)     // after store new value set in msg variable. 
+    }else {
+    let result = await axios.put(URL+"/"+employee.id,employee)
+    console.log(result)
+    setMessage(result.data)     // after store new value set in msg variable. 
+    setButtonValue("Add Employee")
+    }
     setEmployee({name:"",salary:"",department:""})
 }
 
@@ -35,6 +44,12 @@ let deleteEmployeeById = async (event,id)=> {
     console.log(result)
     setMessage(result.data)
     } 
+}
+
+let setToUpdate = (event,existEmployee)=> {
+    console.log(existEmployee)
+    setEmployee(existEmployee)// set employee details to employee state variable.
+    setButtonValue("Update Employee") 
 }
     return(
         <div>
@@ -52,7 +67,7 @@ let deleteEmployeeById = async (event,id)=> {
         placeholder="Enter the department"
          onChange={(event)=>setEmployee({...employee,"department":event.target.value})} />
 
-        <input type="button" value="Add Employee" onClick={storeEmployee}/>
+        <input type="button" value={buttonValue} onClick={storeOrUpdateEmployee}/>
         </div>
         <table border="1" cellPadding="10px">
                 <thead>
@@ -62,6 +77,7 @@ let deleteEmployeeById = async (event,id)=> {
                             <th>Salary</th>
                             <th>Department</th>
                             <th>Delete</th>
+                            <th>Update</th>
                         </tr>
                 </thead>
                 <tbody>
@@ -75,6 +91,10 @@ let deleteEmployeeById = async (event,id)=> {
                                     <td>
                                 <input type="button" value="delete"
                                 onClick={(event)=>deleteEmployeeById(event,employee.id)}/>
+                                    </td>
+                                     <td>
+                                <input type="button" value="update"
+                                onClick={(event)=>setToUpdate(event,employee)}/>
                                     </td>
                                 </tr>
                             )              
