@@ -1,28 +1,16 @@
 {
   "employees": [
     {
-      "name": "Amit",
-      "department": "Finance",
-      "salary": 60000,
-      "id": 103
+      "name": "Mahesh",
+      "salary": "45000",
+      "department": "Marketing",
+      "id": 1
     },
     {
       "name": "John",
-      "department": "Marketing",
-      "salary": 35000,
-      "id": 104
-    },
-    {
-      "name": "Neena Patil",
-      "department": "HR",
-      "salary": 52000,
-      "id": 105
-    },
-    {
-      "name": "Alex",
-      "salary": "56000",
-      "department": "Manager",
-      "id": 106
+      "salary": "34000",
+      "department": "Non-IT",
+      "id": 3
     }
   ]
 }
